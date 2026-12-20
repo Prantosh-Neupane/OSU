@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 358">
+<title>University of Central Oklahoma</title>
+<defs>
+<path id="block" fill-rule="evenodd" d="M10 112L53 87V211L79 225L104 211V94L77 79V65L120 87V51Q153 26 199 10Q245 26 279 51V84L322 61L389 102V230L322 267L264 238V298L200 346L136 298V237L79 265L10 230Z
+M170 72V284L200 304L227 286V221L270 202V117L226 137V72L197 58Z
+M304 116V211L322 221L341 211V116L322 105Z"/>
+</defs>
+<g fill="#002868" stroke-linejoin="miter">
+<use href="#block" stroke="#002868" stroke-width="17"/>
+<use href="#block" stroke="#ffcc00" stroke-width="12"/>
+<use href="#block" stroke="#002868" stroke-width="2"/>
+</g>
+</svg>

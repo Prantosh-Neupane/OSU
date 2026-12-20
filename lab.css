@@ -18,3 +18,9 @@ details details {margin:0 20px 20px;border:0;color:#34495e}
 .lab button {margin:6px 8px 6px 0}
 #feedback {margin-top:16px}
 @media(max-width:680px){.experiment {display:block}summary span {display:block}}
+
+.plots {display:grid;grid-template-columns:1fr;gap:20px}
+.plots figure {margin:0;border:1px solid #ddd;background:white;padding:12px;align-content:center}
+.plots figure:first-child {grid-column:1/-1}
+.plots img {display:block;width:100%;filter:grayscale(1) contrast(1.2)}
+@media(max-width:700px){.plots{grid-template-columns:1fr}}

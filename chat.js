@@ -20,10 +20,27 @@
     return div;
   }
 
+  const invite = document.getElementById("chat-invite");
+  const inviteKey = "portfolio.chat.invited";
+  function dismissInvite() {
+    invite.hidden = true;
+    try { localStorage.setItem(inviteKey, "yes"); } catch {}
+  }
+  try {
+    if (!localStorage.getItem(inviteKey)) {
+      invite.hidden = false;
+      localStorage.setItem(inviteKey, "yes");
+    }
+  } catch {}
+  document.getElementById("try-chat").onclick = () => toggleChat(true);
+  document.getElementById("dismiss-chat").onclick = dismissInvite;
+
   function toggleChat(forceOpen = null) {
     if (!chatContainer) return;
     const isOpen = chatContainer.style.display === "flex";
     const next = forceOpen === null ? !isOpen : forceOpen;
+    dismissInvite();
+    chatToggle.setAttribute("aria-expanded", String(next));
     chatContainer.style.display = next ? "flex" : "none";
     if (next && userInput) userInput.focus();
   }
@@ -62,7 +79,7 @@
     [/normal distribution/i, "A normal distribution is a symmetric bell curve. Half the area is below the mean. Try the sliders in StatLab."],
     [/p[- ]?value/i, "Assuming the null hypothesis and model hold, the p-value is the probability of a result at least as extreme as the observed one."],
     [/projects/i, "Prantosh's projects include soccer clustering, healthcare microservices and streaming data. See Featured Projects on the homepage."],
-    [/prantosh|stat ?2013/i, "Prantosh is a Statistics and ML PhD candidate at Oklahoma State University. He taught 89 STAT 2013 students last semester. Open StatLab for practice."]
+    [/prantosh|stat ?2013/i, "Prantosh is a Statistics and ML PhD candidate at Oklahoma State University. He taught 88 STAT 2013 students in Fall 2026. Open StatLab for practice."]
   ];
   function showGuide(message, pending, reason) {
     history.length = 0;

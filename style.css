@@ -106,3 +106,14 @@ small {letter-spacing:.11em;text-transform:uppercase}
  @keyframes blink {0%,93%,98%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
 }
 @media(max-width:800px){.timeline{grid-template-columns:1fr}}
+
+.rmp {display:block;max-width:100%;background:#1f1f1f;padding:9px;border-radius:5px}
+.class-size {display:block;color:#5d473b;font-weight:600;margin-bottom:6px}
+#chat-toggle {padding:11px 18px;gap:9px}
+#chat-toggle > svg {color:white}
+.chat-logo {position:absolute;bottom:calc(100% - 6px);right:12px;display:flex;background:var(--ink);padding:4px;border-radius:50%}
+#chat-toggle[aria-expanded=true] .chat-logo {display:none}
+#chat-invite:not([hidden]) {display:flex;position:fixed;bottom:116px;right:18px;z-index:11;border-radius:10px;box-shadow:0 5px 22px #10213925;background:white;border:1px solid var(--rule)}
+#chat-invite button {color:var(--ink);background:transparent;padding:9px 12px}
+#chat-invite button:hover {color:var(--accent);text-decoration:underline}
+#dismiss-chat {font-size:20px}

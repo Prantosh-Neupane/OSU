@@ -16,7 +16,7 @@
   <!-- <meta property="og:image" content="assets/og-image.png" /> -->
 
   <link rel="canonical" href="https://osu-a8b1.vercel.app/" />
-  <link rel="stylesheet" href="style.css?v=3" />
+  <link rel="stylesheet" href="style.css?v=4" />
 
 </head>
 <body>
@@ -39,9 +39,9 @@
     </section>
     <section id="teaching"><div class="wrap">
       <h2>Courses Taught</h2>
-      <div class="course-title"><h3>STAT 2013 &middot; Elementary Statistics</h3><span><strong>89</strong> students last semester</span></div>
+      <div class="course-title"><h3>STAT 2013 &middot; Elementary Statistics &middot; OSU</h3></div>
       <div class="terms">
-        <a href="stat2013.html?term=fall-2026"><h3>Fall 2026</h3>Chapters 1&ndash;10 <b>&rarr;</b></a>
+        <a href="stat2013.html?term=fall-2026"><h3>Fall 2026</h3><span class="class-size">88 students</span>Chapters 1&ndash;10 <b>&rarr;</b></a>
         <a href="stat2013.html?term=spring-2027"><h3>Spring 2027</h3>Chapters 1&ndash;10 <b>&rarr;</b></a>
       </div>
       <p>Both terms include a <a href="stat2013.html#simulation">probability simulator</a> and <a href="stat2013.html#practice">practice quiz</a>. <a href="#reviews">Leave a course review</a>.</p>
@@ -322,7 +322,7 @@
           <p>Oklahoma State University, Stillwater, OK</p>
         </div>
 
-        <div class="edu-card"><img src="uco.svg" alt="" width="64" height="64">
+        <div class="edu-card"><img src="uco-monogram.svg" alt="" width="64" height="64">
           <span class="edu-year mono">2021 – 2023</span>
           <h4>M.S. Computer Science &amp; Applied Mathematics</h4>
           <p>University of Central Oklahoma, Edmond, OK</p>
@@ -353,7 +353,7 @@
 
   <!-- CONTACT -->
   <section class="section" id="reviews">
-    <div class="review-title"><h2>Course Reviews</h2><a href="https://www.ratemyprofessors.com/professor/5065477" target="_blank" rel="noopener noreferrer">Rate My Professors &nearr;</a></div>
+    <div class="review-title"><h2>Course Reviews</h2><a href="https://www.ratemyprofessors.com/professor/5065477" target="_blank" rel="noopener noreferrer"><img class="rmp" src="rate-my-professors.svg" alt="Rate My Professors" width="218"></a></div>
     <p>What helped you learn in STAT 2013? What would you change for the next class?</p>
     <div id="published" aria-live="polite"></div>
     <form class="note" method="post" action="/api/feedback" data-kind="review">
@@ -423,13 +423,14 @@
 
 
   <!-- AI Floating Button -->
-<div id="chat-toggle" aria-label="Open chat" role="button" tabindex="0"><svg aria-hidden="true" width="38" height="36" viewBox="0 0 44 40" fill="none">
+<div id="chat-invite" hidden><button id="try-chat">Try the chatbot</button><button id="dismiss-chat" aria-label="Dismiss invitation">&times;</button></div>
+<div id="chat-toggle" aria-label="Open chat" role="button" aria-controls="chat-container" aria-expanded="false" tabindex="0"><span class="chat-logo"><svg aria-hidden="true" width="38" height="36" viewBox="0 0 44 40" fill="none">
     <path d="M19 12V6" stroke="white" stroke-width="2"/><circle cx="19" cy="5" r="3" fill="#ff9558"/>
     <path d="M3 23Q3 11 19 11T35 23Q35 32 19 37Q3 32 3 23" fill="#fff7ed"/>
     <rect x="7" y="16" width="24" height="14" rx="7" fill="#263949"/>
     <g class="eyes" fill="#ffa368"><ellipse cx="14" cy="23" rx="2" ry="3.5"/><ellipse cx="24" cy="23" rx="2" ry="3.5"/></g>
     <path class="spark" d="M36 0Q37 7 44 8Q37 9 36 16Q35 9 28 8Q35 7 36 0" fill="#ffc777"/>
-  </svg>Chatbot</div>
+  </svg></span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M20 14a4 4 0 0 1-4 4H9l-6 4V7a4 4 0 0 1 4-4h9a4 4 0 0 1 4 4Z"/><path d="M7 9h9M7 13h6"/></svg>Chatbot</div>
 
 <div id="chat-container" class="chat" style="display:none;">
   <div class="chat-head">
@@ -451,6 +452,6 @@
   </div>
 </div>
   <script src="script.js?v=2"></script>
-  <script src="chat.js?v=2"></script>
+  <script src="chat.js?v=4"></script>
 </body>
 </html>

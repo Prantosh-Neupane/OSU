@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 272 38">
+<title>Rate My Professors</title>
+<path fill="#111" d="M0 0H272V29H37L22 37L24 29H0Z"/>
+<path fill="white" d="M117 0H272V29H247L249 37L234 29H104Z"/>
+<g font-family="Arial, sans-serif" font-size="15" font-weight="900" letter-spacing="3" y="21">
+<text x="11" y="21" fill="white" textLength="94" lengthAdjust="spacingAndGlyphs">RATE MY</text>
+<text x="118" y="21" textLength="143" lengthAdjust="spacingAndGlyphs">PROFESSORS</text>
+</g></svg>

@@ -64,6 +64,7 @@ byId("next").onclick = () => {
 showQuestion();
 
 const spring = new URLSearchParams(location.search).get("term") === "spring-2027";
+if (!spring) byId("results").hidden = false;
 const semester = spring ? "Spring 2027" : "Fall 2026";
 document.title = "STAT 2013 | " + semester + " | Prantosh Neupane";
 byId("termLabel").textContent = "STAT 2013 / " + semester;
