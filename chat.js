@@ -49,8 +49,25 @@
     });
   }
 
-  addMessage("ai", "Ask about STAT 2013 or Prantosh's work. Questions go to OpenAI. Leave out personal information and double-check answers.");
+  addMessage("ai", "Ask about STAT 2013 or Prantosh's work. Questions may go to Google Gemini and be used to improve its products. Leave out personal information and double-check answers.");
   const history = [];
+  const guide = [
+    [/^(hi|hello|hey)[!. ]*$/i, "Hi! Try asking about the mean, median, standard deviation, or Prantosh's projects."],
+    [/standard deviation/i, "Standard deviation measures spread around the mean. If trips average 20 minutes with a standard deviation of 5, a 25-minute trip is one standard deviation above average."],
+    [/median/i, "Sort the values and take the middle one. For an even count, average the two middle values. The median of 2, 4, 100 is 4."],
+    [/\bmean\b|average/i, "Add all values and divide by their count. For 3, 5 and 7, the mean is 15 / 3 = 5."],
+    [/normal distribution/i, "A normal distribution is a symmetric bell curve. Half the area is below the mean. Try the sliders in StatLab."],
+    [/p[- ]?value/i, "Assuming the null hypothesis and model hold, the p-value is the probability of a result at least as extreme as the observed one."],
+    [/projects/i, "Prantosh's projects include soccer clustering, healthcare microservices and streaming data. See Featured Projects on the homepage."],
+    [/prantosh|stat ?2013/i, "Prantosh is a Statistics and ML PhD candidate at Oklahoma State University. He taught 89 STAT 2013 students last semester. Open StatLab for practice."]
+  ];
+  function showGuide(message, pending, reason) {
+    history.length = 0;
+    chatStatus.textContent = "Study guide";
+    const answer = guide.find(([pattern]) => pattern.test(message))?.[1];
+    pending.textContent = reason + " " + (answer ? "Study guide: " + answer :
+      "Try a guide topic such as median, standard deviation or projects.");
+  }
   window.sendMessage = async function () {
     const message = userInput.value.trim();
     if (!message || chatSend.disabled) return;
@@ -67,19 +84,8 @@
       });
       if (!response.ok) {
         const {error} = await response.json().catch(() => ({})) || {};
-        const reasons = {
-          missing_key: "This deployment is missing its AI key.",
-          authentication: "OpenAI rejected the site's API key.",
-          quota: "The site's OpenAI API quota is exhausted.",
-          access: "The site's API project lacks access.",
-          model: "The selected AI model is unavailable.",
-          rate_limit: "Too many requests. Please try again shortly.",
-          timeout: "The AI took too long. Please retry.",
-          connection: "The server could not complete the OpenAI request.",
-          request: "OpenAI rejected the request format."
-        };
-        chatStatus.textContent = "Unavailable";
-        pending.textContent = reasons[error] || "Chat unavailable (HTTP " + response.status + "). Please try again later.";
+        showGuide(message, pending, error === "rate_limit" ? "Gemini is at its usage limit." :
+          error === "missing_key" ? "Gemini is not configured." : "Live chat is unavailable.");
         return;
       }
       const { reply } = await response.json();
@@ -88,8 +94,7 @@
       if (history.length > 4) history.splice(0,2);
       chatStatus.textContent = "Connected";
     } catch {
-      chatStatus.textContent = "Unavailable";
-      pending.textContent = "Chat is unavailable. You can still use the STAT 2013 lab and quizzes.";
+      showGuide(message, pending, "Live chat is unavailable.");
     } finally {
       chatSend.disabled = false;
       chatMessages.scrollTop = chatMessages.scrollHeight;
