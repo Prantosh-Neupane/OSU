@@ -1,10 +1,13 @@
 document.getElementById("year").textContent = new Date().getFullYear();
 
 
+const feedbackUrl = location.hostname === "prantosh-neupane.github.io"
+  ? "https://osu-a8b1.vercel.app/api/feedback"
+  : "/api/feedback";
 const published = document.getElementById("published");
 async function showReviews() {
   try {
-    const response = await fetch("/api/feedback");
+    const response = await fetch(feedbackUrl);
     if (!response.ok) throw new Error();
     const reviews = await response.json();
     published.replaceChildren(...reviews.map(review => {
@@ -40,7 +43,7 @@ for (const form of document.querySelectorAll(".note")) {
     button.disabled = true;
     status.textContent = "Sending...";
     try {
-      const response = await fetch(form.action, {
+      const response = await fetch(feedbackUrl, {
         method:"POST", headers:{"Content-Type":"application/json"},
         body:JSON.stringify({...data,kind:form.dataset.kind})
       });

@@ -1,4 +1,7 @@
 (() => {
+  const chatUrl = location.hostname === "prantosh-neupane.github.io"
+    ? "https://osu-a8b1.vercel.app/api/chat"
+    : "/api/chat";
   const chatToggle = document.getElementById("chat-toggle");
   const chatContainer = document.getElementById("chat-container");
   const chatMessages = document.getElementById("chat-messages");
@@ -76,7 +79,7 @@
     addMessage("user", message);
     const pending = addMessage("ai", "Thinking...");
     try {
-      const response = await fetch("/api/chat", {
+      const response = await fetch(chatUrl, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ message, history }),
