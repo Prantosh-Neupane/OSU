@@ -19,7 +19,7 @@ module.exports = async (req,res) => {
     if (!valid(body,1000) || !body.trim() || !valid(name,kind==="review"?60:80)) return res.status(400).end();
     row = {name:name.trim() || null,body:body.trim()};
     if (kind === "review" && ["Fall 2026","Spring 2027"].includes(term) &&
-        ["","1 / 5","2 / 5","3 / 5","4 / 5","5 / 5"].includes(rating)) {
+        ["1 / 5","2 / 5","3 / 5","4 / 5","5 / 5"].includes(rating)) {
       path = "course_reviews";
       Object.assign(row,{term,rating:rating || null});
     } else if (kind === "message" && valid(subject,100)) {
