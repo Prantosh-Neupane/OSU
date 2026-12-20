@@ -5,30 +5,41 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>STAT 2013 | StatLab by Prantosh</title>
   <link rel="stylesheet" href="style.css" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=IBM+Plex+Mono:wght@300;400;500&family=Literata:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="lab.css">
 </head>
 <body>
 
-  <main class="lab">
-    <header><a href="index.html">← Prantosh Neupane</a><span>STAT 2013</span></header>
-    <h1>StatLab<span>.</span></h1>
-    <p>Make a prediction first. If the graph surprises you, that’s a good place to start learning.</p>
-    <article>
-      <small>01 / NORMAL DISTRIBUTION</small>
+<header class="mast"><div class="wrap">
+    <a class="brand" href="index.html"><img src="osu.svg" width="78" alt="Oklahoma State University"><span>Prantosh Neupane<small>Statistics &amp; Machine Learning</small></span></a>
+    <nav aria-label="Main"><a href="index.html#about">About</a><a href="index.html#teaching">Teaching</a><a href="index.html#projects">Projects</a><a href="index.html#experience">Experience</a><a href="index.html#reviews">Reviews</a><a href="index.html#contact">Contact</a><a href="resume.pdf">R&eacute;sum&eacute; &nearr;</a></nav>
+  </div></header>
+  <main class="lab wrap">
+    <small id="termLabel">STAT 2013</small>
+    <h1>Elementary Statistics</h1>
+    <nav class="switch" aria-label="Semester">
+      <a href="?term=fall-2026">Fall 2026</a>
+      <a href="?term=spring-2027">Spring 2027</a>
+    </nav>
+    <div class="actions"><a href="#chapters">Chapters 1&ndash;10</a><a href="#simulation">StatLab</a><a href="#practice">Practice quiz</a></div>
+    <section id="chapters">
+      <h2>Chapter guide</h2>
+      <p>Use this suggested study sequence alongside your syllabus. Open a chapter for a quick example and a question to try.</p>
+      <div id="lessons"></div>
+    </section>
+    <article id="simulation">
+      <small>StatLab / Normal distribution</small>
       <h2>Will you make it in 25 minutes?</h2>
       <p>Imagine your commute follows a normal distribution. Move the sliders to see how often you’d arrive on time.</p>
       <div class="experiment">
         <div>
           <strong id="chance"></strong> chance of arriving on time
-          <svg viewBox="0 0 400 195" role="img" aria-label="Normal curve with trips within the time limit shaded in teal">
-            <path id="shade" fill="#00e5c044"/>
-            <path id="curve" stroke="#afa4ff" stroke-width="3" fill="none"/>
-            <path id="limit" stroke="#00e5c0" stroke-dasharray="4 3"/>
+          <svg viewBox="0 0 400 195" role="img" aria-label="Normal curve with trips within the time limit shaded in orange">
+            <path id="shade" fill="#fe5c0044"/>
+            <path id="curve" stroke="#25394e" stroke-width="3" fill="none"/>
+            <path id="limit" stroke="#ba4200" stroke-dasharray="4 3"/>
             <path d="M20 160H380" stroke="#8191aa"/>
-            <g id="ticks" fill="#becade" text-anchor="middle" font-size="12"></g>
+            <g id="ticks" fill="#364959" text-anchor="middle" font-size="12"></g>
           </svg>
         </div>
         <div>
@@ -41,7 +52,7 @@
       <p id="interpret" aria-live="polite"></p>
       <p>Try setting the time available equal to the mean. Why does changing the standard deviation leave your chances at 50%?</p>
     </article>
-    <article>
+    <article id="practice">
       <small id="count"></small>
       <h2 id="question"></h2>
       <div id="choices"></div>
@@ -51,15 +62,15 @@
   </main>
   <script src="lab.js"></script>
   <!-- AI Floating Button -->
-<div id="chat-toggle" aria-label="Open chat" role="button" tabindex="0">🤖</div>
+<div id="chat-toggle" aria-label="Open chat" role="button" tabindex="0"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M20 14a4 4 0 0 1-4 4H9l-6 4V7a4 4 0 0 1 4-4h9a4 4 0 0 1 4 4Z"/><path d="M7 9h9M7 13h6"/></svg>Chatbot</div>
 
 <div id="chat-container" class="chat" style="display:none;">
   <div class="chat-head">
     <div class="chat-title">
-      <span class="bot-badge" aria-hidden="true">🤖</span>
+
       <div>
-        <strong>Prantosh AI</strong>
-        <div class="chat-status" id="chat-status">Ask a question</div>
+        <strong>Prantosh &middot; Chatbot</strong>
+        <div class="chat-status" id="chat-status">Portfolio &amp; STAT 2013</div>
       </div>
     </div>
     <button id="chat-close" aria-label="Close chat">✕</button>
@@ -68,7 +79,7 @@
   <div role="log" id="chat-messages" class="chat-messages"></div>
 
   <div class="chat-input">
-    <input type="text" id="user-input" maxlength="800" aria-label="Your question" placeholder="Ask about statistics or my work..." />
+    <input type="text" id="user-input" maxlength="800" aria-label="Your question" placeholder="Type your question..." />
     <button id="chat-send" type="button">Send</button>
   </div>
 </div>

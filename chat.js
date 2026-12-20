@@ -11,7 +11,7 @@
     if (!chatMessages) return null;
     const div = document.createElement("div");
     div.className = `msg ${role}`;
-    div.textContent = (role === "user" ? "You: " : "AI: ") + text;
+    div.textContent = (role === "user" ? "You: " : "Chatbot: ") + text;
     chatMessages.appendChild(div);
     chatMessages.scrollTop = chatMessages.scrollHeight;
     return div;
@@ -49,7 +49,7 @@
     });
   }
 
-  addMessage("ai", "Ask about STAT 2013 or Prantosh's work. Questions may go to Google Gemini and be used to improve its products. Leave out personal information and double-check answers.");
+  addMessage("ai", "Ask anything about Prantosh.");
   const history = [];
   const guide = [
     [/^(hi|hello|hey)[!. ]*$/i, "Hi! Try asking about the mean, median, standard deviation, or Prantosh's projects."],
@@ -89,7 +89,7 @@
         return;
       }
       const { reply } = await response.json();
-      pending.textContent = "AI: " + reply;
+      pending.textContent = "Chatbot: " + reply;
       history.push({role:"user",content:message},{role:"assistant",content:reply.slice(0,1500)});
       if (history.length > 4) history.splice(0,2);
       chatStatus.textContent = "Connected";
