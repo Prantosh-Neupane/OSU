@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Prantosh Neupane — Data Scientist & ML Engineer</title>
+  <title>Prantosh Neupane — Statistics Educator, Data Scientist & ML Engineer</title>
   <meta name="description" content="Prantosh Neupane is a Data Scientist and ML Engineer focused on large-scale analytics, healthcare AI, NLP, and production-grade data systems." />
   <meta name="theme-color" content="#0b0f19" />
 
@@ -29,13 +29,14 @@
 
     <ul class="nav-links" id="navLinks">
       <li><a href="#about">About</a></li>
+      <li><a href="stat2013.html" style="color:var(--accent)">STAT 2013</a></li>
       <li><a href="#skills">Skills</a></li>
       <li><a href="#experience">Experience</a></li>
       <li><a href="#projects">Projects</a></li>
       <li><a href="#education">Education</a></li>
       <li><a href="#contact">Contact</a></li>
       <!-- ✅ Add your resume file later -->
-      <li><a href="Prantosh-Neupane-Resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a></li>
+      <li><a href="resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a></li>
     </ul>
 
     <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">&#9776;</button>
@@ -62,14 +63,14 @@
 </div>
 
       <p class="hero-subtitle">
-        Data Scientist &amp; ML Engineer building scalable analytics and AI systems for
-        healthcare, research, and real-world decision-making.
+        I teach STAT 2013 and build data and machine learning systems for healthcare and research.
       </p>
 
       <div class="hero-cta">
-        <a href="#projects" class="btn-primary">View Projects</a>
+        <a href="stat2013.html" class="btn-primary">Explore STAT 2013 &rarr;</a>
+        <a href="#projects" class="btn-ghost">View Projects</a>
         <a href="#contact" class="btn-ghost">Get In Touch</a>
-        <a href="Prantosh-Neupane-Resume.pdf" class="btn-ghost" target="_blank" rel="noopener noreferrer">Resume</a>
+        <a href="resume.pdf" class="btn-ghost" target="_blank" rel="noopener noreferrer">Resume</a>
       </div>
 
       <div class="hero-stats">
@@ -78,8 +79,8 @@
           <span class="stat-label">Years Experience</span>
         </div>
         <div class="stat">
-          <span class="stat-num">Healthcare + AI</span>
-          <span class="stat-label">Domain Focus</span>
+          <span class="stat-num">89</span>
+          <span class="stat-label">STAT 2013 students last semester</span>
         </div>
         <div class="stat">
           <span class="stat-num">PhD</span>
@@ -477,19 +478,20 @@
       <span class="bot-badge" aria-hidden="true">🤖</span>
       <div>
         <strong>Prantosh AI</strong>
-        <div class="chat-status" id="chat-status">Online</div>
+        <div class="chat-status" id="chat-status">Ask a question</div>
       </div>
     </div>
     <button id="chat-close" aria-label="Close chat">✕</button>
   </div>
 
-  <div id="chat-messages" class="chat-messages"></div>
+  <div role="log" id="chat-messages" class="chat-messages"></div>
 
   <div class="chat-input">
-    <input type="text" id="user-input" placeholder="Ask about my research, projects, or skills..." />
+    <input type="text" id="user-input" maxlength="800" aria-label="Your question" placeholder="Ask about statistics or my work..." />
     <button id="chat-send" type="button">Send</button>
   </div>
 </div>
   <script src="script.js"></script>
+  <script src="chat.js"></script>
 </body>
 </html>
