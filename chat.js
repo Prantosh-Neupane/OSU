@@ -65,7 +65,23 @@
         body: JSON.stringify({ message, history }),
         signal: AbortSignal.timeout(30000)
       });
-      if (!response.ok) throw new Error();
+      if (!response.ok) {
+        const {error} = await response.json().catch(() => ({})) || {};
+        const reasons = {
+          missing_key: "This deployment is missing its AI key.",
+          authentication: "OpenAI rejected the site's API key.",
+          quota: "The site's OpenAI API quota is exhausted.",
+          access: "The site's API project lacks access.",
+          model: "The selected AI model is unavailable.",
+          rate_limit: "Too many requests. Please try again shortly.",
+          timeout: "The AI took too long. Please retry.",
+          connection: "The server could not complete the OpenAI request.",
+          request: "OpenAI rejected the request format."
+        };
+        chatStatus.textContent = "Unavailable";
+        pending.textContent = reasons[error] || "Chat unavailable (HTTP " + response.status + "). Please try again later.";
+        return;
+      }
       const { reply } = await response.json();
       pending.textContent = "AI: " + reply;
       history.push({role:"user",content:message},{role:"assistant",content:reply.slice(0,1500)});

@@ -8,24 +8,36 @@ module.exports = async (req,res) => {
       history.some(item => !["user","assistant"].includes(item?.role) ||
         typeof item.content !== "string" || item.content.length > 1500))
     return res.status(400).end();
-  if (!process.env.OPENAI_API_KEY) return res.status(503).end();
+  function fail(status, code, upstreamStatus) {
+    console.error("Chat failure", {code, upstreamStatus});
+    return res.status(status).json({error: code});
+  }
+  const key = process.env.OPENAI_API_KEY?.trim();
+  if (!key) return fail(503,"missing_key");
   try {
     const response = await fetch("https://api.openai.com/v1/responses", {
       method:"POST",
-      headers:{"Content-Type":"application/json", Authorization:"Bearer "+process.env.OPENAI_API_KEY},
+      headers:{"Content-Type":"application/json", Authorization:"Bearer "+key},
       signal:AbortSignal.timeout(25000),
       body:JSON.stringify({
-        model:process.env.OPENAI_MODEL || "gpt-4.1-mini", instructions,
+        model:process.env.OPENAI_MODEL?.trim() || "gpt-4.1-mini", instructions,
         input:[...history.map(({role,content})=>({role,content})),{role:"user",content:message}],
         max_output_tokens:400, store:false
       })
     });
-    if (!response.ok) return res.status(502).end();
+    if (!response.ok) {
+      const error = (await response.json().catch(() => null))?.error;
+      const code = error?.code === "insufficient_quota" || error?.type === "insufficient_quota" ? "quota" :
+        error?.code === "model_not_found" ? "model" :
+        ({401:"authentication",403:"access",404:"model",429:"rate_limit",400:"request"})[response.status] || "provider";
+      return fail(502,code,response.status);
+    }
     const data = await response.json();
     const reply = data.output.flatMap(item=>item.content || []).find(part=>part.type==="output_text")?.text;
-    if (!reply) return res.status(502).end();
+    if (!reply) return fail(502,"empty_reply");
     return res.json({reply});
-  } catch {
-    return res.status(502).end();
+  } catch (error) {
+    if (error.name === "TimeoutError") return fail(504,"timeout");
+    return fail(502,"connection");
   }
 };
